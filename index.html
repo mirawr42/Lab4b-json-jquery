@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 4b – JSON and jQuery</title>
+    <!-- jQuery library -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        .myStyle {
+            background-color: coral;
+            padding: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Elements used in Question 3 -->
+    <div id="myElement">Original Text</div>
+
+    <div id="myDIV">
+        <p>I am a myDIV.</p>
+    </div>
+
+    <button id="myButton">Click me</button>
+
+    <h3>Open the browser console (F12) to see JSON output from Question 2.</h3>
+
+    <script>
+        $(document).ready(function() {
+
+            // ========== QUESTION 2: Load books.json and display in console ==========
+            $.getJSON("books.json")
+                .done(function(books) {
+                    // (a) Title of the first book
+                    console.log("First book title:", books[0].title);
+
+                    // (b) Author of the second book
+                    console.log("Second book author:", books[1].author);
+
+                    // (c) Genres of all books
+                    console.log("Genres of all books:");
+                    books.forEach(function(book, index) {
+                        console.log(`Book ${index + 1} genres:`, book.genres.join(", "));
+                    });
+                })
+                .fail(function(error) {
+                    console.error("Error loading books.json:", error);
+                });
+
+            // ========== QUESTION 3: jQuery equivalents of the DOM statements ==========
+            // a) Change text content of #myElement
+            $("#myElement").text("Modified Text");
+
+            // b) Add class 'myStyle' to #myDIV
+            $("#myDIV").addClass("myStyle");
+
+            // c) Attach click event to #myButton
+            $("#myButton").click(function() {
+                alert("Button clicked!");
+            });
+        });
+    </script>
+</body>
+</html>
